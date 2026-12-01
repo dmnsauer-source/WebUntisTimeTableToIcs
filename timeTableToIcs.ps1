@@ -259,18 +259,12 @@ param (
     [string]$TimeZoneID = 'Europe/Berlin',
 
     [ValidateNotNullOrEmpty()]
-    [Parameter(HelpMessage = 'Specifies the cookie value for the WebUntis session.')]
+    [Parameter(HelpMessage = 'Specifies the  value for the WebUntis session.')]
     [string]$cookie,
 
     [ValidateNotNullOrEmpty()]
     [Parameter(HelpMessage = 'Specifies the tenant ID for the WebUntis session.')]
     [string]$tenantId,
-
-    [ValidateNotNullOrEmpty()]
-    [string]$traceId,
-
-    [ValidateNotNullOrEmpty()]
-    [string]$jsessionId
 )
 
 if ($groupByPrio) {
@@ -344,12 +338,6 @@ $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $session.UserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 $session.Cookies.Add((New-Object System.Net.Cookie('schoolname', "`"$cookie`"", '/', "$baseUrl")))
 $session.Cookies.Add((New-Object System.Net.Cookie('Tenant-Id', "`"$tenantId`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('schoolname', "`"$cookie==`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('Tenant-Id', "`"$tenantId`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('schoolname', "`"$cookie==`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('Tenant-Id', "`"$tenantId`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('traceId', "`"$traceId`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('JSESSIONID', "`"$jsessionId`"", '/', "$baseUrl")))
 
 $periods = [System.Collections.Generic.List[PeriodEntry]]::new()
 $courses = [System.Collections.Generic.List[Course]]::new()
