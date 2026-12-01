@@ -264,7 +264,13 @@ param (
 
     [ValidateNotNullOrEmpty()]
     [Parameter(HelpMessage = 'Specifies the tenant ID for the WebUntis session.')]
-    [string]$tenantId
+    [string]$tenantId,
+
+    [ValidateNotNullOrEmpty()]
+    [string]$traceId,
+
+    [ValidateNotNullOrEmpty()]
+    [string]$jsessionId
 )
 
 if ($groupByPrio) {
