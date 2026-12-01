@@ -348,8 +348,8 @@ $session.Cookies.Add((New-Object System.Net.Cookie('schoolname', "`"$cookie==`""
 $session.Cookies.Add((New-Object System.Net.Cookie('Tenant-Id', "`"$tenantId`"", '/', "$baseUrl")))
 $session.Cookies.Add((New-Object System.Net.Cookie('schoolname', "`"$cookie==`"", '/', "$baseUrl")))
 $session.Cookies.Add((New-Object System.Net.Cookie('Tenant-Id', "`"$tenantId`"", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('traceId', "$traceId", '/', "$baseUrl")))
-$session.Cookies.Add((New-Object System.Net.Cookie('JSESSIONID', "$jsessionId", '/', "$baseUrl")))
+$session.Cookies.Add((New-Object System.Net.Cookie('traceId', "`"$traceId`"", '/', "$baseUrl")))
+$session.Cookies.Add((New-Object System.Net.Cookie('JSESSIONID', "`"$jsessionId`"", '/', "$baseUrl")))
 
 $periods = [System.Collections.Generic.List[PeriodEntry]]::new()
 $courses = [System.Collections.Generic.List[Course]]::new()
